@@ -1,3 +1,5 @@
+input gradio as gr
+
 def merge_sort(arr):
     # Base case: a list of 0 or 1 elements is already sorted
     if len(arr) <= 1:
@@ -25,8 +27,16 @@ def merge(left, right):
             sorted_list.append(right[j])
             j += 1
 
+
     # Append any remaining elements from either list
     sorted_list.extend(left[i:])
     sorted_list.extend(right[j:])
 
     return sorted_list
+demo = gr.Interface(
+    fn = merge_sort,
+    inputs = ["name and grade"],
+    outputs = ["ranking"],
+    api_name = ["Scholarship Shortlist"],
+)
+demo.launch(share = True)
