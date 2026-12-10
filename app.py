@@ -1,53 +1,51 @@
-input gradio as gr
+import gradio as gr
 scores = []
+names = []
 def merge_sort(name, GPA, volunteer_hours, essay_score):
-    gpa_norm = (GPA/4) x 100 #getting percentage
-    if volunteer_hours > 100: #basic cap for volunteer hours, any more isn't really necessary
+    # Normalize scores for easy equation making
+    gpa_norm = (GPA / 4) * 100
+
+    if volunteer_hours > 100:
         volunteer_score = 100
     else:
         volunteer_score = volunteer_hours
-    essay_norm = essay_score * 10 #essay is out of 10, so normalized to be out of 100
-    score = (0.40*GPA) + (0.35 * essay_norm) + (0.3 * volunteer_score) #basic equation for the score.
+
+    essay_norm = essay_score * 10
+
+    # Calculate total score
+    score = (0.40 * gpa_norm) + (0.35 * essay_norm) + (0.25 * volunteer_score)
+
     names.append(name)
     scores.append(score)
-    # Base case: a list of 0 or 1 elements is already sorted
-    if len(scores) <= 1:
-        return names, scores
 
-    # Divide the list into two halves
-    mid_scores = len(scores) // 2
-    left_half_scores = merge_sort(scores[:mid])
-    left_half_names = 
+    # Combine names and scores into ordered pairs
+    combined = list(zip(names, scores))
 
-    # Conquer: merge the sorted halves
-    return merge(left_half_scores, right_half_scores)
+    # Sort from highest score to lowest score
+    combined.sort(key=lambda x: x[1], reverse=True)
 
+    # Separate names and scores
+    sorted_names = [student[0] for student in combined]
+    sorted_scores = [round(student[1], 2) for student in combined]
 
-def merge(left, right):
-    sorted_list = []
-    i = j = 0
+    return list(zip(sorted_names, sorted_scores))
 
-    # Compare elements from both lists and append the smaller one
-    while i < len(left) and j < len(right):
-        if left[i] <= right[j]:
-            sorted_list.append(left[i])
-            i += 1
-        else:
-            sorted_list.append(right[j])
-            j += 1
-
-
-    # Append any remaining elements from either list
-    sorted_list.extend(left[i:])
-    sorted_list.extend(right[j:])
-
-    return sorted_list
+#setting interface
 demo = gr.Interface(
-    fn= merge_sort,
-    inputs= ["name", "GPA", "Volunteer Hours", "Essay Score"],
-    outputs=["name rank", "scores"]
-    title= Scholarship Shortlist,
-    description="put in different names and their respective scores, and they will be given a ranking for who to pick first.",
+    fn=merge_sort,
+    inputs=[
+        gr.Textbox(label="Name"),
+        gr.Number(label="GPA (out of 4)"),
+        gr.Number(label="Volunteer Hours"),
+        gr.Number(label="Essay Score (out of 10)")
+    ],
+    outputs=gr.Dataframe(
+        headers=["Name", "Score"],
+        label="Scholarship Rankings"
+    ),
+    title="Scholarship Shortlist",
+    description="Enter a student's information to calculate their score and rank them against other students."
 )
+
 if __name__ == "__main__":
     demo.launch()
