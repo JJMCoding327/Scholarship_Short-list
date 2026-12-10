@@ -1,6 +1,16 @@
 input gradio as gr
-
-def merge_sort(arr):
+scores = []
+names = []
+def merge_sort(name, GPA, volunteer_hours, essay_score):
+    gpa_norm = (GPA/4) x 100 #getting percentage
+    if volunteer_hours > 100: #basic cap for volunteer hours, any more isn't really necessary
+        volunteer_score = 100
+    else:
+        volunteer_score = volunteer_hours
+    essay_norm = essay_score * 10 #essay is out of 10, so normalized to be out of 100
+    score = (0.40*GPA) + (0.35 * essay_norm) + (0.3 * volunteer_score) #
+    names.append(name)
+    arr.append(score)
     # Base case: a list of 0 or 1 elements is already sorted
     if len(arr) <= 1:
         return arr
@@ -34,9 +44,11 @@ def merge(left, right):
 
     return sorted_list
 demo = gr.Interface(
-    fn = merge_sort,
-    inputs = ["name and grade"],
-    outputs = ["ranking"],
-    api_name = ["Scholarship Shortlist"],
+    fn= merge_sort,
+    inputs= ["name", "GPA", "Volunteer Hours", "Essay Score"],
+    outputs=["name rank", "scores"]
+    title= Scholarship Shortlist,
+    description="put in different names and their respective scores, and they will be given a ranking for who to pick first.",
 )
-demo.launch(share = True)
+if __name__ == "__main__":
+    demo.launch()
