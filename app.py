@@ -8,17 +8,17 @@ def merge_sort(name, GPA, volunteer_hours, essay_score):
     else:
         volunteer_score = volunteer_hours
     essay_norm = essay_score * 10 #essay is out of 10, so normalized to be out of 100
-    score = (0.40*GPA) + (0.35 * essay_norm) + (0.3 * volunteer_score) #
+    score = (0.40*GPA) + (0.35 * essay_norm) + (0.3 * volunteer_score) #basic equation for the score.
     names.append(name)
     arr.append(score)
     # Base case: a list of 0 or 1 elements is already sorted
-    if len(arr) <= 1:
+    if len(scores) <= 1:
         return arr
 
     # Divide the list into two halves
-    mid = len(arr) // 2
-    left_half = merge_sort(arr[:mid])
-    right_half = merge_sort(arr[mid:])
+    mid = len(scores) // 2
+    left_half = merge_sort(scores[:mid])
+    right_half = merge_sort(scores[mid:])
 
     # Conquer: merge the sorted halves
     return merge(left_half, right_half)
