@@ -1,6 +1,5 @@
 input gradio as gr
 scores = []
-names = []
 def merge_sort(name, GPA, volunteer_hours, essay_score):
     gpa_norm = (GPA/4) x 100 #getting percentage
     if volunteer_hours > 100: #basic cap for volunteer hours, any more isn't really necessary
@@ -17,13 +16,11 @@ def merge_sort(name, GPA, volunteer_hours, essay_score):
 
     # Divide the list into two halves
     mid_scores = len(scores) // 2
-    mid_names = len(names)//2
     left_half_scores = merge_sort(scores[:mid])
-    right_half_scores = merge_sort(scores[mid:])
     left_half_names = 
 
     # Conquer: merge the sorted halves
-    return merge(left_half, right_half)
+    return merge(left_half_scores, right_half_scores)
 
 
 def merge(left, right):
