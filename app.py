@@ -31,34 +31,34 @@ def merge_sort(combined): #merge sort algorithm called from later function calcu
     result.extend(left[i:])
     result.extend(right[j:])
 
-    return result
+    return result, gr.audio("C:\Users\jjame\Downloads\ding-bright-bell-whoosh-tomas-herudek-1-00-05.mp3")
 
 
 def calculate_score(name, GPA, volunteer_hours, essay_score): #score calculation calling merge_sort
     #edge cases for each variable.
    # Check for blank or whitespace-only names
     if name is None or name.strip() == "":
-        raise gr.Error("Please enter a valid student name.")
+        raise gr.Error("Please enter a valid student name."), gr.audio("C:\Users\jjame\Downloads\notification-negative-digital-chime-gfx-sounds-simple-notification-alert-3-0m01s.mp3")
         
     # Check if any number inputs were left completely blank (Gradio passes None)
     if GPA is None or volunteer_hours is None or essay_score is None:
-        raise gr.Error("Please fill in all numerical fields before submitting.")
+        raise gr.Error("Please fill in all numerical fields before submitting."), gr.audio("C:\Users\jjame\Downloads\notification-negative-digital-chime-gfx-sounds-simple-notification-alert-3-0m01s.mp3")
         
     # Check for valid GPA (0.0 to 4.0)
     if GPA < 0 or GPA > 4:
-        raise gr.Error("GPA must be between 0 and 4.")
+        raise gr.Error("GPA must be between 0 and 4."), gr.audio("C:\Users\jjame\Downloads\notification-negative-digital-chime-gfx-sounds-simple-notification-alert-3-0m01s.mp3")
         
     # Check for negative volunteer hours
     if volunteer_hours < 0:
-        raise gr.Error("Volunteer hours cannot be negative.")
+        raise gr.Error("Volunteer hours cannot be negative."), gr.audio("C:\Users\jjame\Downloads\notification-negative-digital-chime-gfx-sounds-simple-notification-alert-3-0m01s.mp3")
         
     #  Check for valid Essay Score bounds (0 to 10)
     if essay_score < 0 or essay_score > 10:
-        raise gr.Error("Essay score must be between 0 and 10.")
+        raise gr.Error("Essay score must be between 0 and 10."), gr.audio("C:\Users\jjame\Downloads\notification-negative-digital-chime-gfx-sounds-simple-notification-alert-3-0m01s.mp3")
         
     # Prevent duplicate student names
     if name.strip().lower() in [n.lower() for n in names]:
-        raise gr.Error(f"'{name.strip()}' is already on the shortlist.")
+        raise gr.Error(f"'{name.strip()}' is already on the shortlist."), gr.audio("C:\Users\jjame\Downloads\notification-negative-digital-chime-gfx-sounds-simple-notification-alert-3-0m01s.mp3")
         
     # Normalize scores for easy equation making
     gpa_norm = (GPA / 4) * 100
