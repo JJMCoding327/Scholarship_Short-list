@@ -1,5 +1,5 @@
 import gradio as gr
-
+import os
 scores = [] #array for scores to be saved 
 names = [] #arrays for names to be saved.
 
@@ -65,7 +65,7 @@ def calculate_score(name, GPA, volunteer_hours, essay_score): #score calculation
 
 
 # Setting gradio interface
-app = gr.Interface(
+demo = gr.Interface(
     fn=calculate_score,
     inputs=[
         gr.Textbox(label="Name"),
@@ -82,4 +82,7 @@ app = gr.Interface(
 )
 
 if __name__ == "__main__":
-    app.launch(Share = True) #allowing for Render usage.
+    demo.launch(
+        server_name = 0.0.0.0
+        server_port = int(os.environ.get("PORT", 7860))
+    )
