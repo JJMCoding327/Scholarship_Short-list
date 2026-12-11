@@ -39,27 +39,33 @@ def calculate_score(name, GPA, volunteer_hours, essay_score): #score calculation
     #edge cases for each variable.
    # Check for blank or whitespace-only names
     if name is None or name.strip() == "":
-        raise gr.Error("Please enter a valid student name."), gr.audio(ERROR_SOUND)
+        raise gr.Error("Please enter a valid student name."), 
+        return gr.audio(ERROR_SOUND)
         
     # Check if any number inputs were left completely blank (Gradio passes None)
     if GPA is None or volunteer_hours is None or essay_score is None:
-        raise gr.Error("Please fill in all numerical fields before submitting."), gr.audio(ERROR_SOUND)
+        raise gr.Error("Please fill in all numerical fields before submitting."), 
+        return gr.audio(ERROR_SOUND)
         
     # Check for valid GPA (0.0 to 4.0)
     if GPA < 0 or GPA > 4:
-        raise gr.Error("GPA must be between 0 and 4."), gr.audio(ERROR_SOUND)
+        raise gr.Error("GPA must be between 0 and 4."), 
+        return gr.audio(ERROR_SOUND)
         
     # Check for negative volunteer hours
     if volunteer_hours < 0:
-        raise gr.Error("Volunteer hours cannot be negative."), gr.audio(ERROR_SOUND)
+        raise gr.Error("Volunteer hours cannot be negative.")
+        return gr.audio(ERROR_SOUND)
         
     #  Check for valid Essay Score bounds (0 to 10)
     if essay_score < 0 or essay_score > 10:
-        raise gr.Error("Essay score must be between 0 and 10."), gr.audio(ERROR_SOUND)
+        raise gr.Error("Essay score must be between 0 and 10."), 
+        return gr.audio(ERROR_SOUND)
         
     # Prevent duplicate student names
     if name.strip().lower() in [n.lower() for n in names]:
-        raise gr.Error(f"'{name.strip()}' is already on the shortlist."), gr.audio(ERROR_SOUND)
+        raise gr.Error(f"'{name.strip()}' is already on the shortlist."), 
+        return gr.audio(ERROR_SOUND)
         
     # Normalize scores for easy equation making
     gpa_norm = (GPA / 4) * 100
