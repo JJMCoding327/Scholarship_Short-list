@@ -103,10 +103,12 @@ demo = gr.Interface(
         gr.Number(label="Volunteer Hours"),
         gr.Number(label="Essay Score (out of 10)")
     ], #displaying score and name
-    outputs=gr.Dataframe(
+    outputs=[gr.Dataframe(
         headers=["Name", "Score"],
         label="Scholarship Rankings"
-    ), 
+    ),
+    gr.Audio(label="Notification Sound", autoplay=True)
+            ]
     title="Scholarship Shortlist", #creating title of database.
     description="Enter a student's information to calculate their score and rank them against other students." #description
 )
