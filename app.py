@@ -36,27 +36,27 @@ def merge_sort(combined): #merge sort algorithm called from later function calcu
 
 def calculate_score(name, GPA, volunteer_hours, essay_score): #score calculation calling merge_sort
     #edge cases for each variable.
-   # 1. Check for blank or whitespace-only names
+   # Check for blank or whitespace-only names
     if name is None or name.strip() == "":
         raise gr.Error("Please enter a valid student name.")
         
-    # 2. Check if any number inputs were left completely blank (Gradio passes None)
+    # Check if any number inputs were left completely blank (Gradio passes None)
     if GPA is None or volunteer_hours is None or essay_score is None:
         raise gr.Error("Please fill in all numerical fields before submitting.")
         
-    # 3. Check for valid GPA bounds (0.0 to 4.0)
+    # Check for valid GPA (0.0 to 4.0)
     if GPA < 0 or GPA > 4:
         raise gr.Error("GPA must be between 0 and 4.")
         
-    # 4. Check for negative volunteer hours
+    # Check for negative volunteer hours
     if volunteer_hours < 0:
         raise gr.Error("Volunteer hours cannot be negative.")
         
-    # 5. Check for valid Essay Score bounds (0 to 10)
+    #  Check for valid Essay Score bounds (0 to 10)
     if essay_score < 0 or essay_score > 10:
         raise gr.Error("Essay score must be between 0 and 10.")
         
-    # 6. Optional: Prevent duplicate student names
+    # Prevent duplicate student names
     if name.strip().lower() in [n.lower() for n in names]:
         raise gr.Error(f"'{name.strip()}' is already on the shortlist.")
         
