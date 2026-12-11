@@ -35,6 +35,16 @@ def merge_sort(combined): #merge sort algorithm called from later function calcu
 
 
 def calculate_score(name, GPA, volunteer_hours, essay_score): #score calculation calling merge_sort
+    #edge cases for each variable.
+    if name == None or name.strip == "":
+        gr.error("Please enter your name")
+    if GPA < 0 or GPA > 5:
+        gr.error("Please enter a GPA above 0 and below 5")
+    if volunteer_hours < 0:
+        gr.error("Please enter a sum of volunteer hours larger than 0")
+    if essay_score < 0 or essay_score > 10:
+        gr.error("Please enter their score above 0 and less than ten. There are no bonus marks."
+        
     # Normalize scores for easy equation making
     gpa_norm = (GPA / 4) * 100
 
