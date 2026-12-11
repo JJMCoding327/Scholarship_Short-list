@@ -2,7 +2,8 @@ import gradio as gr
 import os
 scores = [] #array for scores to be saved 
 names = [] #arrays for names to be saved.
-
+SUCCESS_SOUND = r"C:\Users\jjame\Downloads\ding-bright-bell-whoosh-tomas-herudek-1-00-05.mp3"
+ERROR_SOUND = r"C:\Users\jjame\Downloads\notification-negative-digital-chime-gfx-sounds-simple-notification-alert-3-0m01s.mp3"
 def merge_sort(combined): #merge sort algorithm called from later function calculate_score
     # Base case for first entry
     if len(combined) <= 1:
@@ -31,34 +32,34 @@ def merge_sort(combined): #merge sort algorithm called from later function calcu
     result.extend(left[i:])
     result.extend(right[j:])
 
-    return result, gr.audio("C:\Users\jjame\Downloads\ding-bright-bell-whoosh-tomas-herudek-1-00-05.mp3")
+    return result, gr.audio(SUCCESS_SOUND)
 
 
 def calculate_score(name, GPA, volunteer_hours, essay_score): #score calculation calling merge_sort
     #edge cases for each variable.
    # Check for blank or whitespace-only names
     if name is None or name.strip() == "":
-        raise gr.Error("Please enter a valid student name."), gr.audio("C:\Users\jjame\Downloads\notification-negative-digital-chime-gfx-sounds-simple-notification-alert-3-0m01s.mp3")
+        raise gr.Error("Please enter a valid student name."), gr.audio(ERROR_SOUND)
         
     # Check if any number inputs were left completely blank (Gradio passes None)
     if GPA is None or volunteer_hours is None or essay_score is None:
-        raise gr.Error("Please fill in all numerical fields before submitting."), gr.audio("C:\Users\jjame\Downloads\notification-negative-digital-chime-gfx-sounds-simple-notification-alert-3-0m01s.mp3")
+        raise gr.Error("Please fill in all numerical fields before submitting."), gr.audio(ERROR_SOUND)
         
     # Check for valid GPA (0.0 to 4.0)
     if GPA < 0 or GPA > 4:
-        raise gr.Error("GPA must be between 0 and 4."), gr.audio("C:\Users\jjame\Downloads\notification-negative-digital-chime-gfx-sounds-simple-notification-alert-3-0m01s.mp3")
+        raise gr.Error("GPA must be between 0 and 4."), gr.audio(ERROR_SOUND)
         
     # Check for negative volunteer hours
     if volunteer_hours < 0:
-        raise gr.Error("Volunteer hours cannot be negative."), gr.audio("C:\Users\jjame\Downloads\notification-negative-digital-chime-gfx-sounds-simple-notification-alert-3-0m01s.mp3")
+        raise gr.Error("Volunteer hours cannot be negative."), gr.audio(ERROR_SOUND)
         
     #  Check for valid Essay Score bounds (0 to 10)
     if essay_score < 0 or essay_score > 10:
-        raise gr.Error("Essay score must be between 0 and 10."), gr.audio("C:\Users\jjame\Downloads\notification-negative-digital-chime-gfx-sounds-simple-notification-alert-3-0m01s.mp3")
+        raise gr.Error("Essay score must be between 0 and 10."), gr.audio(ERROR_SOUND)
         
     # Prevent duplicate student names
     if name.strip().lower() in [n.lower() for n in names]:
-        raise gr.Error(f"'{name.strip()}' is already on the shortlist."), gr.audio("C:\Users\jjame\Downloads\notification-negative-digital-chime-gfx-sounds-simple-notification-alert-3-0m01s.mp3")
+        raise gr.Error(f"'{name.strip()}' is already on the shortlist."), gr.audio(ERROR_SOUND)
         
     # Normalize scores for easy equation making
     gpa_norm = (GPA / 4) * 100
