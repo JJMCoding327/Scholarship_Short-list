@@ -43,7 +43,7 @@ def calculate_score(name, GPA, volunteer_hours, essay_score): #score calculation
     if volunteer_hours < 0:
         gr.error("Please enter a sum of volunteer hours larger than 0")
     if essay_score < 0 or essay_score > 10:
-        gr.error("Please enter their score above 0 and less than ten. There are no bonus marks."
+        gr.error("Please enter their score above 0 and less than ten. There are no bonus marks.")
         
     # Normalize scores for easy equation making
     gpa_norm = (GPA / 4) * 100
