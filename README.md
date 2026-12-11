@@ -12,4 +12,4 @@ while I have tried my best to get the image into the README, but have found no l
 # Render Link
  https://scholarship-short-list.onrender.com
  # Author and Acknowledgements
- this program has been made by James MacInnes, and uses Artificial Intelligence to a) check for any built-in functions to turn two elements into ordered pairs (zip()), and b) to find a Gradio function that throws an error without impacting the list (gr.error). Otherwise there is no AI use.
+ this program has been made by James MacInnes, and uses Artificial Intelligence to a) check for any built-in functions to turn two elements into ordered pairs (zip()), and b) to find a Gradio function that throws an error without impacting the list (gr.error) and c) how to display the score and name (gr.database). Otherwise there is no AI use.
