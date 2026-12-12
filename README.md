@@ -14,6 +14,6 @@ simple python app that takes list of applicants, sorts them by highest score cal
 5. put in appropriate numbers, no negatives for volunteer hours, GPA, and essay score, no GPA larger than 4, and Essay Score must be out of 10, with no bonus points.
 6. when the app throws an error, put in the next answer and it will correct itself so you can see the rankings.
 # Render Link
-
- # Author and Acknowledgements
+https://scholarship-short-list.onrender.com
+# Author and Acknowledgements
  this program has been made by James MacInnes, and uses Artificial Intelligence to a) check for any built-in functions to turn two elements into ordered pairs (zip()), b) to find a Gradio function that throws an error without impacting the list (gr.error), c) how to display the score and name (gr.database) and finally, the one with the most AI usage, d) how to add sound to both a legal entry and an illegal entry (this took way too much time). Outside of these 4 uses, there is barely any AI usage.
