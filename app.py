@@ -116,7 +116,7 @@ demo = gr.Interface(
 
 if __name__ == "__main__":
     demo.launch(
-        server_name="0.0.0.0",
+        server_name="http://localhost:7860",
         server_port=int(os.environ.get("PORT", 7860)),
         allowed_paths=[r"C:\Users\jjame\Downloads", "temp_audio"]
     )
