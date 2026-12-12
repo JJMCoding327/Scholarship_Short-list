@@ -6,13 +6,13 @@ import shutil
 scores = []
 names = []
 
-# Put your .mp3 files inside the SAME folder as this Python script,
-# OR keep these paths and allow access in demo.launch() below.
-SUCCESS_SOUND = r"C:\Users\jjame\Downloads\ding-bright-bell-whoosh-tomas-herudek-1-00-05.mp3"
-ERROR_SOUND = r"C:\Users\jjame\Downloads\notification-negative-digital-chime-gfx-sounds-simple-notification-alert-3-0m01s.mp3"
+# Use relative paths (put success.mp3 and error.mp3 in the same folder as this script)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+SUCCESS_SOUND = os.path.join(BASE_DIR, "success.mp3")
+ERROR_SOUND = os.path.join(BASE_DIR, "error.mp3")
 
-# Create a local temp folder so Gradio can always serve the files cleanly
-os.makedirs("temp_audio", exist_ok=True)
+TEMP_DIR = os.path.join(BASE_DIR, "temp_audio")
+os.makedirs(TEMP_DIR, exist_ok=True)
 
 
 def get_fresh_audio(source_path):
@@ -20,7 +20,15 @@ def get_fresh_audio(source_path):
     if not os.path.exists(source_path):
         print(f"AUDIO FILE NOT FOUND: {source_path}")
         return None
-    unique_path = os.path.join("temp_audio", f"alert_{int(time.time() * 1000)}.mp3")
+    
+    # Clean up old temp files so disk space doesn't fill up
+    for old_file in os.listdir(TEMP_DIR):
+        try:
+            os.remove(os.path.join(TEMP_DIR, old_file))
+        except OSError:
+            pass
+
+    unique_path = os.path.join(TEMP_DIR, f"alert_{int(time.time() * 1000)}.mp3")
     shutil.copy(source_path, unique_path)
     return unique_path
 
@@ -108,15 +116,17 @@ demo = gr.Interface(
     ],
     outputs=[
         gr.Dataframe(headers=["Name", "Score"], label="Scholarship Rankings"),
-        gr.Audio(label="Notification Sound", autoplay=True, visible=True)
+        gr.Audio(label="Notification Sound", autoplay=True)
     ],
     title="Scholarship Shortlist",
     description="Enter a student's information to calculate their score and rank them against other students."
 )
 
 if __name__ == "__main__":
+    # Let Gradio automatically pick up GRADIO_SERVER_PORT or PORT without crashing
+    port = os.environ.get("PORT")
     demo.launch(
-        server_name="http://localhost:7860",
-        server_port=int(os.environ.get("PORT", 7860)),
-        allowed_paths=[r"C:\Users\jjame\Downloads", "temp_audio"]
+        server_name="0.0.0.0",
+        server_port=int(port) if port else None,
+        allowed_paths=[BASE_DIR, TEMP_DIR]
     )
