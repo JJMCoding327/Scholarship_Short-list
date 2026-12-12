@@ -6,7 +6,7 @@ import shutil
 scores = []
 names = []
 
-# Use relative paths (put success.mp3 and error.mp3 in the same folder as this script)
+# Finds success.mp3 and error.mp3 in the exact same folder as app.py
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SUCCESS_SOUND = os.path.join(BASE_DIR, "success.mp3")
 ERROR_SOUND = os.path.join(BASE_DIR, "error.mp3")
@@ -16,12 +16,11 @@ os.makedirs(TEMP_DIR, exist_ok=True)
 
 
 def get_fresh_audio(source_path):
-    """Copies the sound to a uniquely named temp file so Gradio forces playback every time."""
+    """Copies the sound to a uniquely named temp file so Gradio plays it every time."""
     if not os.path.exists(source_path):
         print(f"AUDIO FILE NOT FOUND: {source_path}")
         return None
-    
-    # Clean up old temp files so disk space doesn't fill up
+
     for old_file in os.listdir(TEMP_DIR):
         try:
             os.remove(os.path.join(TEMP_DIR, old_file))
@@ -123,10 +122,9 @@ demo = gr.Interface(
 )
 
 if __name__ == "__main__":
-    # Let Gradio automatically pick up GRADIO_SERVER_PORT or PORT without crashing
     port = os.environ.get("PORT")
     demo.launch(
         server_name="0.0.0.0",
-        server_port=int(port) if port else None,
+        server_port=int(port) if port else 7860,
         allowed_paths=[BASE_DIR, TEMP_DIR]
     )
