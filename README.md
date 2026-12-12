@@ -4,7 +4,7 @@ simple python app that takes list of applicants, sorts them by highest score cal
 <img width="959" height="496" alt="Demo_Screenshot" src="https://github.com/user-attachments/assets/6d6e4999-f0c6-45fe-9f61-72589bd53900" />
 
 # Project Breakdown
-<img width="422" height="290" alt="Project_Breakdown_Flowchart" src="https://github.com/user-attachments/assets/e19b85f9-ed1e-47a0-ac94-ebfa0457a5bd" />
+<img width="421" height="291" alt="Project_Breakdown_FlowChart" src="https://github.com/user-attachments/assets/1f06e597-7ffc-43cc-8711-94d4b003fc95" />
 
 # Steps to Run
 1. Click on Render Link and wait for it to load
