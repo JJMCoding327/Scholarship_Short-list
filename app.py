@@ -16,7 +16,7 @@ os.makedirs(TEMP_DIR, exist_ok=True)
 
 
 def get_fresh_audio(source_path):
-    """Copies the sound to a uniquely named temp file so Gradio plays it every time."""
+    #Copies the sound to a uniquely named temp file so Gradio plays it every time.
     if not os.path.exists(source_path):
         print(f"AUDIO FILE NOT FOUND: {source_path}")
         return None
