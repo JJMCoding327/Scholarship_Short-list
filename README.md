@@ -1,8 +1,10 @@
 # Scholarship_Short-list
 simple python app that takes list of applicants, sorts them by highest score calculated with their GPA, Volunteer Hours, and Essay Score, and displays top applicant. I used merge sort as there is no worst-case pivot trap, and is pretty predictable.
 # Demo
+<img width="959" height="496" alt="Demo_Screenshot" src="https://github.com/user-attachments/assets/6d6e4999-f0c6-45fe-9f61-72589bd53900" />
 
 # Project Breakdown
+<img width="422" height="290" alt="Project_Breakdown_Flowchart" src="https://github.com/user-attachments/assets/e19b85f9-ed1e-47a0-ac94-ebfa0457a5bd" />
 
 # Steps to Run
 1. Click on Render Link and wait for it to load
